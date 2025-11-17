@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>IoT Machine Monitoring Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f0f0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .card {
+            background: white;
+            width: 250px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .value {
+            font-size: 38px;
+            font-weight: bold;
+            color: #333;
+        }
+        .safe { color: green; }
+        .warning { color: orange; }
+        .danger { color: red; }
+    </style>
+</head>
+
+<body>
+
+<h1>IoT-Based Smart Monitoring System</h1>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Temperature (°C)</h3>
+        <div id="tempVal" class="value">--</div>
+    </div>
+
+    <div class="card">
+        <h3>Vibration (Hz)</h3>
+        <div id="vibVal" class="value">--</div>
+    </div>
+
+    <div class="card">
+        <h3>Current (A)</h3>
+        <div id="currVal" class="value">--</div>
+    </div>
+
+</div>
+
+<script>
+    function updateSensorValues() {
+        let temperature = Math.floor(Math.random() * 40) + 30;  
+        let vibration   = Math.floor(Math.random() * 80) + 20;
+        let current     = Math.floor(Math.random() * 15) + 1;
+
+        // Update UI
+        document.getElementById("tempVal").innerText = temperature;
+        document.getElementById("vibVal").innerText = vibration;
+        document.getElementById("currVal").innerText = current;
+
+        // Color Logic
+        setColor("tempVal", temperature, 60);
+        setColor("vibVal", vibration, 80);
+        setColor("currVal", current, 10);
+    }
+
+    function setColor(id, value, limit) {
+        let element = document.getElementById(id);
+
+        if (value < limit * 0.6) {
+            element.className = "value safe";
+        } 
+        else if (value < limit) {
+            element.className = "value warning";
+        } 
+        else {
+            element.className = "value danger";
+        }
+    }
+
+    // Update sensors every 2 seconds
+    setInterval(updateSensorValues, 2000);
+</script>
+
+</body>
+</html>
